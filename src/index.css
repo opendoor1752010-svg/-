@@ -1,0 +1,386 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Dynamic System Accent Defaults (overridden live by player accentColor) */
+    --sys-accent: #00D2FF;
+    --sys-accent-raw: #00D2FF;
+    --sys-accent-rgb: 0, 210, 255;
+    --sys-accent-text: #0369A1;
+    --sys-accent-on: #07090F;
+    --sys-accent-secondary: #3A86FF;
+    --sys-accent-soft: rgba(0, 210, 255, 0.11);
+    --sys-accent-border: rgba(0, 210, 255, 0.45);
+    --sys-accent-glow: 0 0 0 1px rgba(0, 210, 255, 0.22), 0 8px 24px -12px rgba(0, 210, 255, 0.25);
+  }
+
+  .dark {
+    --sys-accent-text: #38BDF8;
+    --sys-accent-soft: rgba(0, 210, 255, 0.14);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    accent-color: var(--sys-accent);
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Tactile press feedback across every interactive button */
+  button:not(:disabled) {
+    transition:
+      transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      box-shadow 200ms ease,
+      filter 160ms ease;
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.965);
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dynamic System Accent Utility Classes with Interactive Sheen & Glow */
+.sys-accent-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--sys-accent);
+  color: var(--sys-accent-on);
+  box-shadow: 0 4px 18px -6px rgba(var(--sys-accent-rgb), 0.62);
+}
+
+.sys-accent-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.36) 50%, transparent 75%);
+  transform: translateX(-125%);
+  transition: transform 440ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.sys-accent-bg:hover:not(:disabled)::after {
+  transform: translateX(125%);
+}
+
+.sys-accent-bg:hover:not(:disabled) {
+  filter: brightness(1.09);
+  box-shadow: 0 8px 26px -6px rgba(var(--sys-accent-rgb), 0.78);
+  transform: translateY(-1px);
+}
+
+.sys-accent-soft {
+  background-color: var(--sys-accent-soft);
+  border-color: var(--sys-accent-border);
+  color: var(--sys-accent-text);
+  box-shadow: 0 0 0 1px rgba(var(--sys-accent-rgb), 0.16);
+}
+
+.sys-accent-text {
+  color: var(--sys-accent-text);
+}
+
+.sys-accent-border {
+  border-color: var(--sys-accent-border);
+}
+
+.sys-accent-bar {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(to left, var(--sys-accent), var(--sys-accent-secondary));
+}
+
+.sys-accent-fill {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--sys-accent);
+}
+
+/* Lightweight Shimmer Sweep on Active HUD Progress Bars (Compositor-Only) */
+@keyframes hudShimmerSweep {
+  0% {
+    transform: translateX(125%);
+  }
+  100% {
+    transform: translateX(-125%);
+  }
+}
+
+.sys-accent-bar::after,
+.sys-accent-fill::after,
+.hud-bar-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  animation: hudShimmerSweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Vertical System Scan Beam inside overflow-hidden HUD panels */
+@keyframes hudScanBeam {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  82% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+.hud-scan-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.hud-scan-beam::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 36px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(var(--sys-accent-rgb), 0.14),
+    rgba(var(--sys-accent-rgb), 0.03),
+    transparent
+  );
+  animation: hudScanBeam 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Solo Leveling Holographic Corner Brackets */
+.hud-corner-brackets {
+  position: relative;
+}
+
+.hud-corner-brackets::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(to right, rgba(var(--sys-accent-rgb), 0.65) 2px, transparent 2px) 0 0 / 12px 12px no-repeat,
+    linear-gradient(to bottom, rgba(var(--sys-accent-rgb), 0.65) 2px, transparent 2px) 0 0 / 12px 12px no-repeat,
+    linear-gradient(to left, rgba(var(--sys-accent-rgb), 0.65) 2px, transparent 2px) 100% 0 / 12px 12px no-repeat,
+    linear-gradient(to bottom, rgba(var(--sys-accent-rgb), 0.65) 2px, transparent 2px) 100% 0 / 12px 12px no-repeat,
+    linear-gradient(to right, rgba(var(--sys-accent-rgb), 0.65) 2px, transparent 2px) 0 100% / 12px 12px no-repeat,
+    linear-gradient(to top, rgba(var(--sys-accent-rgb), 0.65) 2px, transparent 2px) 0 100% / 12px 12px no-repeat,
+    linear-gradient(to left, rgba(var(--sys-accent-rgb), 0.65) 2px, transparent 2px) 100% 100% / 12px 12px no-repeat,
+    linear-gradient(to top, rgba(var(--sys-accent-rgb), 0.65) 2px, transparent 2px) 100% 100% / 12px 12px no-repeat;
+  opacity: 0.55;
+  transition: opacity 220ms ease;
+}
+
+.hud-corner-brackets:hover::after {
+  opacity: 0.95;
+}
+
+/* Pulsing Aura Halo for Key Drops, Overdrive & Available Stat Upgrades */
+@keyframes hudAuraPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(var(--sys-accent-rgb), 0.25);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+    box-shadow: 0 0 18px 2px rgba(var(--sys-accent-rgb), 0.35);
+  }
+}
+
+.hud-aura-pulse {
+  animation: hudAuraPulse 2.1s ease-in-out infinite;
+}
+
+/* Overdrive Golden Surge Aura */
+@keyframes hudOverdrivePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 8px 24px -10px rgba(245, 158, 11, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.65), 0 12px 34px -8px rgba(245, 158, 11, 0.52);
+  }
+}
+
+.hud-overdrive-frame {
+  position: relative;
+  overflow: hidden;
+  animation: hudOverdrivePulse 2.2s ease-in-out infinite;
+}
+
+.hud-overdrive-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(251, 191, 36, 0.16) 50%, transparent 70%);
+  animation: hudShimmerSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Burnout Shield & Penalty Zone Crimson Pulse */
+@keyframes hudCrimsonPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.35), 0 8px 24px -10px rgba(244, 63, 94, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.68), 0 10px 30px -8px rgba(244, 63, 94, 0.45);
+  }
+}
+
+.hud-crimson-pulse {
+  animation: hudCrimsonPulse 2s ease-in-out infinite;
+}
+
+/* System-Gated Dungeon Summon Ready Pulse */
+@keyframes hudSummonReady {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.5), 0 6px 20px -6px rgba(139, 92, 246, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.72), 0 10px 28px -4px rgba(139, 92, 246, 0.7);
+  }
+}
+
+.hud-summon-ready {
+  position: relative;
+  overflow: hidden;
+  animation: hudSummonReady 2.2s ease-in-out infinite;
+}
+
+/* Gentle Levitation for Rare Keys / Crowns / Rank Emblems */
+@keyframes hudFloatEmblem {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.hud-float-emblem {
+  animation: hudFloatEmblem 2.8s ease-in-out infinite;
+}
+
+/* Radar Sweep Rotation */
+@keyframes hudRadarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hud-radar-spin {
+  animation: hudRadarSpin 5s linear infinite;
+}
+
+/* Subtle HUD Scanline Accent for Overlays & System Banners */
+.hud-scanline-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(var(--sys-accent-rgb), 0.045) 0px,
+    rgba(var(--sys-accent-rgb), 0.045) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Lightweight HUD Frame Glow, Elevation & Hairlines */
+.hud-panel,
+article {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+.hud-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--sys-accent-border);
+  box-shadow: var(--sys-accent-glow);
+}
+
+.dark .hud-glow-cyan,
+.hud-glow-accent {
+  box-shadow: var(--sys-accent-glow);
+}
+
+.dark .hud-glow-crimson {
+  box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.34), 0 10px 30px -12px rgba(239, 68, 68, 0.28);
+}
+
+.dark .hud-glow-gold {
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.34), 0 10px 30px -12px rgba(245, 158, 11, 0.28);
+}
+
+.dark .hud-glow-violet {
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.34), 0 10px 30px -12px rgba(139, 92, 246, 0.28);
+}
+
+/* Subtle tactical grid pattern shifting live with chosen System accent */
+.dark .hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(var(--sys-accent-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--sys-accent-rgb), 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(var(--sys-accent-rgb), 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--sys-accent-rgb), 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe area padding for mobile bottom bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
